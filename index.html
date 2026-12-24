@@ -71,12 +71,19 @@
     html { scroll-padding-top: 90px; }
   }
 
-  /* En-tête : courbes de niveau */
+  /* En-tête : présentation et logos des outils */
   header { position: relative; overflow: hidden; border-bottom: 1px solid var(--trait); }
-  header svg.relief { position: absolute; inset: 0; width: 100%; height: 100%; }
-  header svg.relief path { fill: none; stroke: var(--courbe); stroke-width: 1.2; }
-  header svg.relief path.maitresse { stroke-width: 2.2; }
-  header .page { position: relative; padding-top: 96px; padding-bottom: 88px; }
+  header .page { position: relative; padding-top: 96px; padding-bottom: 88px;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .outils-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .outils-logos li { background: #fff; border: 1px solid var(--trait); border-radius: 10px; padding: 14px 6px 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    font-size: .78rem; font-weight: 600; color: #16243A; line-height: 1.2; }
+  .outils-logos img, .outils-logos .sigle, .outils-logos svg { width: 38px; height: 38px; object-fit: contain; }
+  .outils-logos .sigle { display: grid; place-items: center; border-radius: 9px; background: #0E6E6B; color: #fff;
+    font-family: "Bricolage Grotesque", Arial, sans-serif; font-weight: 800; font-size: .85rem; letter-spacing: .02em; }
+  @media (max-width: 900px) { header .page { grid-template-columns: 1fr; gap: 36px; } }
+  @media (max-width: 480px) { .outils-logos { grid-template-columns: repeat(3, 1fr); } }
   header h1 {
     font-family: "Bricolage Grotesque", Arial, sans-serif;
     font-weight: 800; color: var(--encre);
@@ -211,25 +218,34 @@
 </nav>
 
 <header id="haut">
-  <!-- Courbes de niveau décoratives -->
-  <svg class="relief" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path class="maitresse" d="M760,-20 C900,60 1010,40 1080,130 C1150,220 1240,250 1260,330"/>
-    <path d="M720,-20 C860,90 980,80 1040,170 C1100,260 1200,300 1240,400"/>
-    <path d="M680,-20 C820,120 950,120 1000,210 C1050,300 1150,350 1220,470"/>
-    <path d="M640,-20 C780,150 910,160 960,250 C1010,340 1100,400 1190,540"/>
-    <path class="maitresse" d="M600,-20 C740,180 870,200 920,290 C970,380 1050,450 1150,560"/>
-    <path d="M560,-20 C700,210 830,240 880,330 C930,420 1000,500 1100,580"/>
-    <path d="M520,-20 C660,240 790,280 840,370 C890,460 950,540 1040,600"/>
-    <path d="M1020,520 C1050,470 1110,450 1150,470 C1190,490 1200,540 1200,560"/>
-    <path d="M1060,540 C1080,505 1120,495 1150,508 C1175,520 1185,545 1185,560"/>
-  </svg>
   <div class="page">
+    <div>
     <p class="role">Géomaticien – SIG, réseaux et données géographiques</p>
     <h1>Mamadou BA</h1>
     <p class="resume">Je conçois des bases de données géographiques fiables, des cartes qui aident à décider et des outils qui simplifient le travail des équipes. Cinq ans d'expérience chez Enedis, Suez Eau et en collectivités territoriales.</p>
     <div class="actions">
       <a class="bouton plein" href="#projets">Voir mes projets</a>
     </div>
+    </div>
+    <!-- Outils utilisés au quotidien -->
+    <ul class="outils-logos" aria-label="Outils utilisés">
+      <li><img src="images/logos/qgis.svg" alt="">QGIS</li>
+      <li><img src="images/logos/arcgis.svg" alt="">ArcGIS Pro</li>
+      <li><img src="images/logos/postgresql.svg" alt="">PostgreSQL / PostGIS</li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="9" rx="13" ry="5" fill="#0E6E6B"/><path d="M7 9v22c0 2.8 5.8 5 13 5s13-2.2 13-5V9c0 2.8-5.8 5-13 5S7 11.8 7 9z" fill="#0E6E6B" opacity=".75"/><path d="M7 20c0 2.8 5.8 5 13 5s13-2.2 13-5" fill="none" stroke="#fff" stroke-width="1.5"/></svg>SQL</li>
+      <li><img src="images/logos/python.svg" alt="">Python</li>
+      <li><img src="images/logos/r.svg" alt="">R</li>
+      <li><img src="images/logos/gdal.svg" alt="">GDAL</li>
+      <li><img src="images/logos/dbeaver.svg" alt="">DBeaver</li>
+      <li><span class="sigle" aria-hidden="true">FME</span>FME</li>
+      <li><img src="images/logos/geoserver-icone.svg" alt="">GeoServer</li>
+      <li><img src="images/logos/leaflet.svg" alt="">Leaflet</li>
+      <li><img src="images/logos/openlayers.svg" alt="">OpenLayers</li>
+      <li><img src="images/logos/lizmap.png" alt="">Lizmap</li>
+      <li><span class="sigle" aria-hidden="true">GEO</span>GEO (Business Geografic)</li>
+      <li><img src="images/logos/qfield.svg" alt="">QField</li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#0E6E6B"><rect x="15" y="15" width="10" height="10" rx="1.5" transform="rotate(45 20 20)"/><rect x="3" y="7" width="11" height="6" rx="1" transform="rotate(45 8.5 10)"/><rect x="26" y="27" width="11" height="6" rx="1" transform="rotate(45 31.5 30)"/></g><path d="M9 31a9 9 0 0 1 0-6M5 34a14 14 0 0 1 0-12" fill="none" stroke="#0E6E6B" stroke-width="2" stroke-linecap="round"/></svg>GNSS / GPS</li>
+    </ul>
   </div>
 </header>
 
