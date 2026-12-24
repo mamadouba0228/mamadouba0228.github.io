@@ -150,6 +150,10 @@
   .script { padding: 26px 0; border-bottom: 1px solid var(--trait); }
   .script .langage { font-weight: 600; color: var(--accent); font-size: .95rem; }
   .script p { margin: 6px 0 12px; }
+  .script:has(details.code[open]) { grid-column: 1 / -1; }
+  .script details.code summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  .script details.code pre { margin: 12px 0 0; padding: 14px 16px; background: #1e2a33; color: #e6edf3; border-radius: 8px; overflow-x: auto; font-size: .8rem; line-height: 1.5; }
+  .script details.code code { font-family: Consolas, "Courier New", monospace; }
 
   /* Compétences */
   .competences { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px 40px; }
@@ -407,7 +411,7 @@
   <section id="scripts">
     <div class="page">
       <h2>Scripts et automatisation</h2>
-      <p class="intro">Des traitements que j'ai automatisés pour gagner du temps et fiabiliser les données. Le code et ses explications sont sur GitHub.</p>
+      <p class="intro">Des traitements que j'ai automatisés pour gagner du temps et fiabiliser les données.</p>
       <div class="scripts">
         <div class="script">
           <span class="langage">Python</span>
@@ -416,10 +420,37 @@
           <a href="https://github.com/mamadouba0228" target="_blank" rel="noopener">Voir le code sur GitHub</a>
         </div>
         <div class="script">
-          <span class="langage">SQL / PostGIS</span>
-          <h3>Titre des requêtes</h3>
-          <p>L'analyse ou le contrôle réalisé, en une ou deux phrases.</p>
-          <a href="https://github.com/mamadouba0228" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+          <span class="langage">SQL / PostgreSQL (PL/pgSQL)</span>
+          <h3>Date du prochain entretien des arbres, calculée automatiquement</h3>
+          <p>Un déclencheur sur la couche des arbres : l'agent renseigne seulement le type d'entretien effectué, et la base calcule seule la date du prochain passage (1, 2 ou 3 ans plus tard selon le type). Moins de saisie, moins d'erreurs, et un planning d'entretien toujours à jour dans QGIS.</p>
+          <details class="code">
+            <summary>Voir le code</summary>
+<pre><code>CREATE OR REPLACE FUNCTION trigger_mise_a_jour_date()
+RETURNS trigger AS $$
+BEGIN
+  -- Date de l'entretien : celle saisie, sinon aujourd'hui
+  NEW.date_entretien_recent :=
+    COALESCE(NEW.date_entretien_recent, CURRENT_DATE);
+
+  IF NEW.type_entretien_recent = 'taille' THEN
+    NEW.date_prochain_entretien :=
+      NEW.date_entretien_recent + INTERVAL '1 year';
+  ELSIF NEW.type_entretien_recent = 'élagage' THEN
+    NEW.date_prochain_entretien :=
+      NEW.date_entretien_recent + INTERVAL '2 years';
+  ELSIF NEW.type_entretien_recent = 'diagnostic sanitaire' THEN
+    NEW.date_prochain_entretien :=
+      NEW.date_entretien_recent + INTERVAL '3 years';
+  END IF;
+
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER mise_a_jour_date
+BEFORE INSERT OR UPDATE ON arbre
+FOR EACH ROW EXECUTE FUNCTION trigger_mise_a_jour_date();</code></pre>
+          </details>
         </div>
         <div class="script">
           <span class="langage">FME</span>
