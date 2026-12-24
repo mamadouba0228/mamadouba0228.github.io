@@ -182,6 +182,8 @@
   .parcours .quand { color: var(--discret); font-size: .95rem; }
   .parcours h3 { font-size: 1.15rem; margin: 2px 0 4px; }
   .parcours p { margin: 0; max-width: 65ch; }
+  .sous-partie { font-size: 1.3rem; margin: 8px 0 22px; color: var(--accent); }
+  .parcours + .sous-partie { margin-top: 26px; }
 
   /* Contact */
   .contact { background: var(--encre); color: var(--fond); margin-top: 80px; }
@@ -652,7 +654,8 @@ FOR EACH ROW EXECUTE FUNCTION trigger_mise_a_jour_date();</code></pre>
   <section id="parcours">
     <div class="page">
       <h2>Parcours</h2>
-      <p class="intro">Quatre ans d'alternance et une première expérience en entreprise.</p>
+      <p class="intro">Du BTS Géomatique au Bac+5, avec quatre ans d'alternance et une première expérience en entreprise.</p>
+      <h3 class="sous-partie">Expériences</h3>
       <ol class="parcours" reversed>
         <li>
           <span class="quand">2024 – 2026</span>
@@ -675,7 +678,33 @@ FOR EACH ROW EXECUTE FUNCTION trigger_mise_a_jour_date();</code></pre>
           <p>Intégration des plans de récolement du réseau d'eau potable et relevés sur le terrain.</p>
         </li>
       </ol>
-      <p>Formation : Chef de projet géomatique (Bac+5), IDGEO, 2024 – 2026.</p>
+      <h3 class="sous-partie">Formations</h3>
+      <ol class="parcours" reversed>
+        <li>
+          <span class="quand">2024 – 2026</span>
+          <h3>Chef de projet géomatique (Bac+5), IDGEO</h3>
+          <p>Institut de développement de la géomatique, en alternance chez Enedis.</p>
+        </li>
+        <li>
+          <span class="quand">2023 – 2024</span>
+          <h3>Titre professionnel Technicien SIG, IDGEO</h3>
+          <p>En alternance à la Communauté d'agglomération du Grand Dole.</p>
+        </li>
+        <li>
+          <span class="quand">2022 – 2023</span>
+          <h3>Licence professionnelle Géomatique, Université Toulouse III</h3>
+          <p>En alternance à la Communauté de communes du Pays Bigouden Sud.</p>
+        </li>
+        <li>
+          <span class="quand">2021 – 2022</span>
+          <h3>Licence 2 Géographie et aménagement du territoire, Université Rennes 2</h3>
+        </li>
+        <li>
+          <span class="quand">2017 – 2019</span>
+          <h3>BTS Géomatique, Centre G15, Dakar</h3>
+          <p>Centre d'entrepreneuriat et de développement technique G15.</p>
+        </li>
+      </ol>
     </div>
   </section>
 </main>
