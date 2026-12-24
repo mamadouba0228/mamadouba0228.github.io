@@ -238,7 +238,24 @@
   <section id="projets">
     <div class="page">
       <h2>Applications</h2>
-      <p class="intro">Deux applications cartographiques que j'ai conçues et développées. Vous pouvez les tester directement.</p>
+      <p class="intro">Trois applications cartographiques que j'ai conçues et développées. Vous pouvez les tester directement.</p>
+      <article class="phare">
+        <div class="visuel" data-titre="WebSIG de Labé">
+          <img src="images/applications/websig-labe/carte-publique.jpg" alt="Carte publique du WebSIG de la commune urbaine de Labé" loading="lazy" onerror="repli(this)">
+        </div>
+        <div class="texte">
+          <h3>WebSIG de la commune urbaine de Labé</h3>
+          <p>Système d'information géographique complet pour la mairie de Labé, en Guinée : une carte publique ouverte à tous (28 quartiers, plus de 44 000 bâtiments, 931 km de voies), un espace où les agents saisissent leurs données sur le terrain, même hors connexion, et une administration qui gère les comptes et valide les saisies avant publication. Il couvre les services de la commune : adressage métrique avec certificat d'adresse, foncier, déchets, environnement, réseaux, marchés et gares routières.</p>
+          <ul class="outils">
+            <li>PostgreSQL / PostGIS</li><li>GeoServer (WMS / WFS)</li><li>FastAPI</li><li>Leaflet</li><li>Docker</li><li>Application web installable (PWA)</li>
+          </ul>
+          <div class="actions">
+            <a class="bouton plein" href="https://mamadouba0228.github.io/websig-labe/" target="_blank" rel="noopener">Tester l'application</a>
+            <a class="bouton vide" href="https://github.com/mamadouba0228/websig-labe" target="_blank" rel="noopener">Voir le code</a>
+          </div>
+        </div>
+      </article>
+
       <article class="phare">
         <div class="visuel" data-titre="SonkeMap">
           <img src="images/applications/Sonkemap/interface.jpg" alt="Écran de l'application SonkeMap" loading="lazy" onerror="repli(this)">
@@ -258,7 +275,7 @@
 
       <article class="phare">
         <div class="visuel" data-titre="Guinée Carto">
-          <img src="images/applications/guinee-carto.png" alt="Écran de l'application Guinée Carto" loading="lazy" onerror="repli(this)">
+          <img src="images/applications/guinee-carto/carte.jpg" alt="Écran de l'application Guinée Carto" loading="lazy" onerror="repli(this)">
         </div>
         <div class="texte">
           <h3>Guinée Carto, cartographie participative</h3>
@@ -285,43 +302,43 @@
              Le lien (href) peut pointer vers l'image elle-même ou vers un PDF haute définition dans documents/. -->
         <article class="carte">
           <figure>
-            <div class="cadre" data-titre="Réseau d'eau potable">
-              <a href="images/cartes/reseau-eau-potable.jpg" target="_blank" rel="noopener">
-                <img src="images/cartes/reseau-eau-potable.jpg" alt="Carte du réseau d'eau potable selon l'âge et le matériau des canalisations" loading="lazy" onerror="repli(this)">
+            <div class="cadre" data-titre="Haute-Savoie : présentation du territoire">
+              <a href="documents/haute-savoie-territoire.pdf" target="_blank" rel="noopener">
+                <img src="images/cartes/haute-savoie-territoire.jpg" alt="Carte de la Haute-Savoie : relief ombré, communes, intercommunalités, lacs Léman et d'Annecy, cours d'eau et grands axes" loading="lazy" onerror="repli(this)">
               </a>
             </div>
             <figcaption>
-              <h3>Réseau d'eau potable : âge et renouvellement</h3>
-              <p>Le réseau classé par date de pose et par matériau, pour repérer les canalisations à renouveler en priorité. Une carte d'aide à la gestion patrimoniale.</p>
-              <p class="meta">QGIS, PostGIS – données ouvertes de la collectivité (Licence Ouverte)</p>
+              <h3>Haute-Savoie : présentation du territoire</h3>
+              <p>Le département vu d'ensemble : 279 communes et 21 intercommunalités, du Léman au Mont Blanc. Le relief ombré montre comment les vallées et les grands axes organisent le territoire.</p>
+              <p class="meta">Python (GDAL, GeoPandas) – IGN ADMIN EXPRESS, BD TOPO, BD ALTI (Licence Ouverte)</p>
             </figcaption>
           </figure>
         </article>
         <article class="carte">
           <figure>
             <div class="cadre" data-titre="Réseau électrique">
-              <a href="images/cartes/reseau-electrique.jpg" target="_blank" rel="noopener">
-                <img src="images/cartes/reseau-electrique.jpg" alt="Carte du taux d'enfouissement du réseau électrique par commune" loading="lazy" onerror="repli(this)">
+              <a href="documents/haute-savoie-enfouissement-electrique.pdf" target="_blank" rel="noopener">
+                <img src="images/cartes/haute-savoie-enfouissement-electrique.jpg" alt="Carte du taux d'enfouissement du réseau électrique Enedis par commune en Haute-Savoie" loading="lazy" onerror="repli(this)">
               </a>
             </div>
             <figcaption>
               <h3>Réseau électrique : taux d'enfouissement par commune</h3>
-              <p>Les lignes moyenne tension aériennes et souterraines, et la part du réseau enfoui dans chaque commune. Une analyse utile aux syndicats d'énergie.</p>
-              <p class="meta">QGIS, PostGIS – Enedis Open Data (Licence Ouverte)</p>
+              <p>La part des lignes souterraines du réseau Enedis, moyenne et basse tension, dans chaque commune de Haute-Savoie : 72 % des 13 518 km de lignes sont enterrés. Une analyse utile aux syndicats d'énergie.</p>
+              <p class="meta">Python (GeoPandas, Matplotlib) – Enedis Open Data, IGN ADMIN EXPRESS, BD TOPO (Licence Ouverte)</p>
             </figcaption>
           </figure>
         </article>
         <article class="carte">
           <figure>
-            <div class="cadre" data-titre="Atlas">
-              <a href="images/cartes/atlas-1.jpg" target="_blank" rel="noopener">
-                <img src="images/cartes/atlas-1.jpg" alt="Page de l'atlas" loading="lazy" onerror="repli(this)">
+            <div class="cadre" data-titre="Atlas de l'occupation du sol">
+              <a href="documents/atlas-occupation-sol-haute-savoie.pdf" target="_blank" rel="noopener">
+                <img src="images/cartes/atlas/planche-00-couverture.jpg" alt="Couverture de l'atlas de l'occupation du sol des intercommunalités de Haute-Savoie : carte d'ensemble et sommaire des 21 planches" loading="lazy" onerror="repli(this)">
               </a>
             </div>
             <figcaption>
-              <h3>Titre de l'atlas</h3>
-              <p>Contexte : à quoi l'atlas a servi et pour qui.</p>
-              <p class="meta">QGIS (Atlas), données utilisées</p>
+              <h3>Atlas de l'occupation du sol des intercommunalités</h3>
+              <p>Un atlas de 22 planches : une carte d'ensemble de la Haute-Savoie, puis une planche par intercommunalité avec sa superficie, son nombre de communes, sa part artificialisée et sa part de forêt. Les 21 planches sont produites automatiquement par un seul script.</p>
+              <p class="meta">Python (GDAL, GeoPandas, Matplotlib) – IGN OCS GE 2023, ADMIN EXPRESS, BD TOPO (Licence Ouverte)</p>
             </figcaption>
           </figure>
         </article>

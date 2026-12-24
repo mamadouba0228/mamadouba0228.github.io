@@ -1,0 +1,5 @@
+# Données sources volumineuses (IGN, INSEE...) : à retélécharger, jamais versionnées
+donnees/
+
+# Fichiers générés par Python
+__pycache__/
