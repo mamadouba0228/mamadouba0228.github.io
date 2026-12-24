@@ -80,8 +80,8 @@
     display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
     font-size: .78rem; font-weight: 600; color: #16243A; line-height: 1.2; }
   .outils-logos img, .outils-logos .sigle, .outils-logos svg { width: 38px; height: 38px; object-fit: contain; }
-  .outils-logos .sigle { display: grid; place-items: center; border-radius: 9px; background: #0E6E6B; color: #fff;
-    font-family: "Bricolage Grotesque", Arial, sans-serif; font-weight: 800; font-size: .85rem; letter-spacing: .02em; }
+  .outils-logos img.large { width: 72px; }
+  .outils-logos img.arrondi { border-radius: 8px; }
   @media (max-width: 900px) { header .page { grid-template-columns: 1fr; gap: 36px; } }
   @media (max-width: 480px) { .outils-logos { grid-template-columns: repeat(3, 1fr); } }
   header h1 {
@@ -237,12 +237,12 @@
       <li><img src="images/logos/r.svg" alt="">R</li>
       <li><img src="images/logos/gdal.svg" alt="">GDAL</li>
       <li><img src="images/logos/dbeaver.svg" alt="">DBeaver</li>
-      <li><span class="sigle" aria-hidden="true">FME</span>FME</li>
+      <li><img class="large" src="images/logos/fme.png" alt="">FME</li>
       <li><img src="images/logos/geoserver-icone.svg" alt="">GeoServer</li>
       <li><img src="images/logos/leaflet.svg" alt="">Leaflet</li>
       <li><img src="images/logos/openlayers.svg" alt="">OpenLayers</li>
       <li><img src="images/logos/lizmap.png" alt="">Lizmap</li>
-      <li><span class="sigle" aria-hidden="true">GEO</span>GEO (Business Geografic)</li>
+      <li><img class="arrondi" src="images/logos/geo.png" alt="">GEO (Business Geografic)</li>
       <li><img src="images/logos/qfield.svg" alt="">QField</li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#0E6E6B"><rect x="15" y="15" width="10" height="10" rx="1.5" transform="rotate(45 20 20)"/><rect x="3" y="7" width="11" height="6" rx="1" transform="rotate(45 8.5 10)"/><rect x="26" y="27" width="11" height="6" rx="1" transform="rotate(45 31.5 30)"/></g><path d="M9 31a9 9 0 0 1 0-6M5 34a14 14 0 0 1 0-12" fill="none" stroke="#0E6E6B" stroke-width="2" stroke-linecap="round"/></svg>GNSS / GPS</li>
     </ul>
