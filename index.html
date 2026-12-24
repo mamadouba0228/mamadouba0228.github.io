@@ -122,6 +122,9 @@
   .phare .visuel { min-height: 320px; }
   .phare .visuel img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .phare .texte { padding: 36px; }
+  .phare.empile { grid-template-columns: 1fr; }
+  .phare.empile .visuel { min-height: 0; aspect-ratio: 1600 / 590; border-bottom: 1px solid var(--trait); }
+  .phare.empile .visuel img { object-position: top; }
   .outils { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; padding: 0; list-style: none; }
   .outils li { font-size: .88rem; padding: 3px 10px; border: 1px solid var(--trait); border-radius: 20px; color: var(--discret); }
   @media (max-width: 800px) { .phare { grid-template-columns: 1fr; } .phare .visuel { min-height: 220px; aspect-ratio: 16 / 10; } .phare .texte { padding: 26px; } }
@@ -260,9 +263,9 @@
     <div class="page">
       <h2>Applications</h2>
       <p class="intro">Trois applications cartographiques que j'ai conçues et développées. Vous pouvez les tester directement.</p>
-      <article class="phare">
+      <article class="phare empile">
         <div class="visuel" data-titre="WebSIG de Labé">
-          <img src="images/applications/websig-labe/carte-publique.jpg" style="object-position: center" alt="Carte publique du WebSIG de la commune urbaine de Labé" loading="lazy" onerror="repli(this)">
+          <img src="images/applications/websig-labe/accueil.jpg" alt="Page d'accueil du WebSIG de la commune urbaine de Labé" loading="lazy" onerror="repli(this)">
         </div>
         <div class="texte">
           <h3>WebSIG de la commune urbaine de Labé</h3>
