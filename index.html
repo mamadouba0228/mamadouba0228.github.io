@@ -324,8 +324,50 @@
             </div>
             <figcaption>
               <h3>Réseau électrique : taux d'enfouissement par commune</h3>
-              <p>La part des lignes souterraines du réseau Enedis, moyenne et basse tension, dans chaque commune de Haute-Savoie : 72 % des 13 518 km de lignes sont enterrés. Une analyse utile aux syndicats d'énergie.</p>
+              <p>La part des lignes souterraines du réseau Enedis, moyenne et basse tension, dans chaque commune de Haute-Savoie : 72&nbsp;% des 13 518 km de lignes sont enterrés. Une analyse utile aux syndicats d'énergie.</p>
               <p class="meta">Python (GeoPandas, Matplotlib) – Enedis Open Data, IGN ADMIN EXPRESS, BD TOPO (Licence Ouverte)</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="carte">
+          <figure>
+            <div class="cadre" data-titre="Postes électriques face aux crues">
+              <a href="documents/chambery-aix-postes-electriques.pdf" target="_blank" rel="noopener">
+                <img src="images/cartes/chambery-aix-postes-electriques.jpg" alt="Carte des postes de transformation HTB/HTA de Chambéry – Aix-les-Bains exposés aux zones inondables" loading="lazy" onerror="repli(this)">
+              </a>
+            </div>
+            <figcaption>
+              <h3>Chambéry – Aix-les-Bains : le réseau électrique face aux crues</h3>
+              <p>Les postes de transformation HTB/HTA croisés avec les zones inondables de la Leysse, de l'Hyères, du Tillet, du Sierroz et du lac du Bourget. Sur les 8 postes du secteur, 6 sont exposés : 4 à un risque moyen et 2 à un risque faible. Une aide pour prioriser la protection des ouvrages.</p>
+              <p class="meta">Python (GeoPandas, GDAL, Matplotlib) – DREAL Auvergne-Rhône-Alpes (TRI, Directive Inondation), RTE, IGN BD TOPO, RGE ALTI (Licence Ouverte)</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="carte">
+          <figure>
+            <div class="cadre" data-titre="PLUi et servitudes">
+              <a href="documents/rumilly-plui-servitudes.pdf" target="_blank" rel="noopener">
+                <img src="images/cartes/rumilly-plui-servitudes.jpg" alt="Carte du zonage du PLUi-H de Rumilly Terre de Savoie croisé avec les servitudes d'utilité publique" loading="lazy" onerror="repli(this)">
+              </a>
+            </div>
+            <figcaption>
+              <h3>Rumilly Terre de Savoie : PLUi et servitudes d'utilité publique</h3>
+              <p>Le zonage du PLUi-H croisé avec les servitudes : risques naturels, patrimoine, réseaux et zone agricole protégée. Au total, 22&nbsp;% des zones constructibles sont concernées par au moins une servitude, surtout par les plans de prévention des risques. Une analyse utile à l'instruction des permis.</p>
+              <p class="meta">Python (GeoPandas, Shapely, GDAL) – Géoportail de l'Urbanisme (flux WFS), IGN BD TOPO, BD ALTI, ADMIN EXPRESS (Licence Ouverte)</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="carte">
+          <figure>
+            <div class="cadre" data-titre="Accès à l'hôpital">
+              <a href="documents/faucigny-glieres-acces-hopital.pdf" target="_blank" rel="noopener">
+                <img src="images/cartes/faucigny-glieres-acces-hopital.jpg" alt="Carte des temps de trajet en voiture jusqu'au Centre hospitalier Alpes-Léman dans la communauté de communes Faucigny-Glières" loading="lazy" onerror="repli(this)">
+              </a>
+            </div>
+            <figcaption>
+              <h3>Faucigny-Glières : à combien de minutes de l'hôpital ?</h3>
+              <p>Le temps de trajet en voiture jusqu'au Centre hospitalier Alpes-Léman (urgences, maternité), calculé sur le réseau routier et croisé avec la population. En moyenne 15 minutes : 60&nbsp;% des habitants sont à moins de 15 minutes, mais il en faut plus de 20 depuis Marignier, Brizon ou Glières-Val-de-Borne.</p>
+              <p class="meta">Python (analyse de réseau, algorithme de Dijkstra, GeoPandas) – INSEE BPE 2025, IGN BD TOPO, BD ALTI, ADMIN EXPRESS (Licence Ouverte)</p>
             </figcaption>
           </figure>
         </article>
