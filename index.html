@@ -427,9 +427,9 @@
       <p class="intro">Des traitements que j'ai automatisés pour gagner du temps et fiabiliser les données.</p>
       <div class="scripts">
         <div class="script">
-          <span class="langage">Python (GeoPandas)</span>
+          <span class="langage">Python (GeoPandas, PostGIS)</span>
           <h3>Préparation et contrôle des vannes d'eau potable avant intégration</h3>
-          <p>Un script qui prépare la couche des vannes du réseau d'eau potable avant de la transmettre à l'exploitant : nettoyage et renommage des champs, dates au format JJ/MM/AAAA, reprojection en CC48. Il contrôle ensuite la qualité des données : vanne bien posée sur une conduite, doublons, champs obligatoires vides, valeurs hors liste, diamètre cohérent avec celui de la conduite et vannes hors du territoire. Les vannes à corriger sont mises de côté et un rapport compte les anomalies par type. Le fichier d'origine n'est jamais écrasé.</p>
+          <p>Un script qui prépare la couche des vannes du réseau d'eau potable avant de la transmettre à l'exploitant : nettoyage et renommage des champs, dates de pose, reprojection en CC48. Il contrôle ensuite la qualité des données : vanne bien posée sur une conduite, doublons, champs obligatoires vides, valeurs hors liste, diamètre cohérent avec celui de la conduite et vannes hors du territoire. Le résultat est enregistré dans une base PostgreSQL/PostGIS (schéma aep), avec une vue des vannes à corriger et un rapport des anomalies historisé. Le fichier d'origine n'est jamais écrasé.</p>
           <details class="code">
             <summary>Voir le code</summary>
 <pre><code># -*- coding: utf-8 -*-
@@ -442,7 +442,7 @@ Préparation :
   2. suppression des champs inutiles pour l'exploitant ;
   3. renommage des champs, puis noms de champs en majuscules ;
   4. ajout du champ EXP_SAUR (mois et année de la livraison, ex. « Mai 2023 ») ;
-  5. date de pose au format JJ/MM/AAAA (les dates vides ou invalides restent vides et sont signalées) ;
+  5. date de pose convertie en vraie date (les dates vides ou invalides restent vides et sont signalées) ;
   6. reprojection en RGF93 / CC48 (EPSG:3948).
 
 Contrôles qualité (chaque contrôle ajoute un champ ; un champ absent est signalé sans arrêter le traitement) :
@@ -454,36 +454,56 @@ Contrôles qualité (chaque contrôle ajoute un champ ; un champ absent est sign
  11. diamètre de la vanne comparé à celui de la conduite -&gt; DIAM_COND et DIAM_OK (Oui / Non) ;
  12. vannes hors du territoire de la collectivité -&gt; HORS_TERR (Oui / Non).
 
-Résultats :
-  - un nouveau shapefile en UTF-8 (le fichier d'origine n'est jamais écrasé), avec le champ ANOMALIES
-    qui résume les problèmes de chaque vanne ;
-  - les vannes à corriger dans un shapefile à part (…_a_corriger.shp) ;
-  - un rapport de contrôle (…_rapport.csv) qui compte les anomalies par type, à joindre à la livraison.
+Résultats, dans la base PostgreSQL/PostGIS « sig_eau », schéma « aep » :
+  - table aep.vannes : toutes les vannes, avec le champ anomalies qui résume les problèmes de chacune ;
+  - vue aep.vannes_a_corriger : les seules vannes qui ont au moins une anomalie ;
+  - table aep.rapport_controle : nombre d'anomalies par type, historisé à chaque traitement.
+Le fichier d'origine n'est jamais modifié. L'écriture se fait en une seule transaction :
+en cas d'erreur, les données précédentes restent en place.
+
+Préparation de la base, une seule fois :
+  CREATE DATABASE sig_eau;
+Le schéma et l'extension PostGIS sont créés par le script s'ils n'existent pas.
+Le mot de passe n'est jamais écrit dans le code : il est lu dans la variable d'environnement
+PGPASSWORD ou dans le fichier pgpass.conf de PostgreSQL.
 
 Utilisation :
   python preparation_vannes_aep.py
   python preparation_vannes_aep.py --entree chemin/Eau_Vannes.shp --conduites chemin/Eau_Conduites.shp
-                                   --perimetre chemin/Perimetre.shp --sortie chemin/export.shp
-                                   --mois "Mai 2023" --tolerance 0.05
+                                   --perimetre chemin/Perimetre.shp --mois "Mai 2023" --tolerance 0.05
+                                   --hote localhost --port 5432 --base sig_eau --utilisateur postgres
 
 Auteur : Mamadou BA - mai 2023
 """
 import argparse
+import os
 from datetime import date
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
+import psycopg2
+from psycopg2 import sql
+from psycopg2.extras import execute_values
 
 # --- Paramètres ------------------------------------------------------------
 DOSSIER = Path("Y:/SHAPE_EXPORTES/AEP_ASS/AEP")
 ENTREE = DOSSIER / "Eau_Vannes.shp"
 CONDUITES = DOSSIER / "Eau_Conduites.shp"            # couche des conduites AEP
 PERIMETRE = DOSSIER / "Perimetre_collectivite.shp"   # contour du territoire (contrôle sauté s'il est absent)
-SORTIE = DOSSIER / "Eau_Vannes_export_SAUR.shp"
 ENCODAGE_ENTREE = None        # ex. "latin-1" si les accents sont mal lus ; None = lecture automatique
 CRS_CIBLE = "EPSG:3948"       # RGF93 / CC48
+
+# Base de données de destination (le mot de passe vient de PGPASSWORD ou de pgpass.conf)
+HOTE = os.environ.get("PGHOST", "localhost")
+PORT = int(os.environ.get("PGPORT", "5432"))
+BASE = "sig_eau"
+UTILISATEUR = os.environ.get("PGUSER", "postgres")
+SCHEMA = "aep"
+TABLE_VANNES = "vannes"
+VUE_A_CORRIGER = "vannes_a_corriger"
+TABLE_RAPPORT = "rapport_controle"
 
 TOLERANCE_M = 0.05            # distance maximale vanne - conduite pour la considérer connectée (mètres)
 DISTANCE_DOUBLON_M = 0.10     # deux vannes plus proches que cette distance sont considérées en doublon
@@ -492,7 +512,6 @@ CHAMPS_A_SUPPRIMER = ["Coordx_m", "Coordy_m", "Cod_contra", "Numero_loc"]
 CHAMPS_A_RENOMMER = {"Proprietai": "PROPRIO", "Lib_contra": "CONTRAT"}
 CHAMP_DATE = "DATE_POSE"      # noms après passage en majuscules
 FORMAT_DATE_ENTREE = "%Y-%m-%d"
-FORMAT_DATE_SORTIE = "%d/%m/%Y"
 
 CHAMP_ID = "ID_VANNE"
 CHAMPS_OBLIGATOIRES = ["ID_VANNE", "DIAMETRE", "MATERIAU", "ETAT", "TYPE_VANNE"]
@@ -654,19 +673,15 @@ def resumer_anomalies(vannes: gpd.GeoDataFrame) -&gt; pd.Series:
     return pd.Series({i: " ; ".join(t) for i, t in textes.items()})
 
 
-def ecrire_rapport(vannes: gpd.GeoDataFrame, chemin: Path, entree: Path, mois_export: str,
-                   tolerance: float) -&gt; None:
-    """Rapport CSV (séparateur « ; », lisible directement dans Excel) : nombre de vannes par anomalie."""
+def construire_rapport(vannes: gpd.GeoDataFrame, tolerance: float) -&gt; list:
+    """Liste (contrôle, nombre de vannes) ; le nombre est vide si le contrôle n'a pas pu être fait."""
     def compte(nom, valeur):
-        return int((vannes[nom] == valeur).sum()) if nom in vannes.columns else "non contrôlé"
+        return int((vannes[nom] == valeur).sum()) if nom in vannes.columns else None
 
     def compte_rempli(nom):
-        return int((vannes[nom] != "").sum()) if nom in vannes.columns else "non contrôlé"
+        return int((vannes[nom] != "").sum()) if nom in vannes.columns else None
 
-    lignes = [
-        ("Fichier contrôlé", entree.name),
-        ("Date du contrôle", date.today().strftime(FORMAT_DATE_SORTIE)),
-        ("Livraison", mois_export),
+    return [
         ("Vannes contrôlées", len(vannes)),
         (f"Non connectées (tolérance {tolerance} m)", compte("CONNECTEE", "Non")),
         ("Doublons", compte("DOUBLON", "Oui")),
@@ -674,20 +689,87 @@ def ecrire_rapport(vannes: gpd.GeoDataFrame, chemin: Path, entree: Path, mois_ex
         ("Valeurs hors liste", compte_rempli("HORS_LISTE")),
         ("Diamètre différent de la conduite", compte("DIAM_OK", "Non")),
         ("Hors territoire", compte("HORS_TERR", "Oui")),
-        ("Vannes avec au moins une anomalie", int((vannes["ANOMALIES"] != "").sum())),
+        ("Vannes avec au moins une anomalie", compte_rempli("ANOMALIES")),
     ]
-    pd.DataFrame(lignes, columns=["Contrôle", "Nombre"]).to_csv(
-        chemin, sep=";", index=False, encoding="utf-8-sig")
+
+
+# --- Enregistrement dans PostgreSQL/PostGIS --------------------------------
+def type_sql(nom: str, serie: pd.Series) -&gt; str:
+    """Type PostgreSQL correspondant à une colonne."""
+    if nom == CHAMP_DATE.lower():
+        return "date"
+    if pd.api.types.is_bool_dtype(serie):
+        return "boolean"
+    if pd.api.types.is_integer_dtype(serie):
+        return "bigint"
+    if pd.api.types.is_float_dtype(serie):
+        return "double precision"
+    if pd.api.types.is_datetime64_any_dtype(serie):
+        return "timestamp"
+    return "text"
+
+
+def enregistrer_base(vannes: gpd.GeoDataFrame, rapport: list, fichier: str, mois_export: str,
+                     connexion: dict) -&gt; None:
+    """Remplace la table des vannes, recrée la vue des vannes à corriger et ajoute le rapport."""
+    srid = vannes.crs.to_epsg()
+    geometries = vannes.geometry
+    donnees = pd.DataFrame(vannes.drop(columns=vannes.geometry.name))
+    donnees.columns = [c.lower() for c in donnees.columns]        # pas de guillemets à taper en SQL
+    types = {c: type_sql(c, donnees[c]) for c in donnees.columns}
+    donnees = donnees.astype(object)
+    donnees = donnees.where(donnees.notna() &amp; (donnees != ""), None)   # vide = NULL dans la base
+
+    presentes = geometries[geometries.notna() &amp; ~geometries.is_empty]
+    type_geom = "geometry"
+    if len(presentes) and (presentes.geom_type == "Point").all():
+        type_geom = "PointZ" if presentes.has_z.all() else "Point"
+    lignes = []
+    for gid, (valeurs, geom) in enumerate(zip(donnees.itertuples(index=False, name=None), geometries), 1):
+        wkb = None if geom is None or geom.is_empty else psycopg2.Binary(geom.wkb)
+        lignes.append((gid, *valeurs, wkb))
+
+    table = sql.Identifier(SCHEMA, TABLE_VANNES)
+    vue = sql.Identifier(SCHEMA, VUE_A_CORRIGER)
+    suivi = sql.Identifier(SCHEMA, TABLE_RAPPORT)
+    colonnes = [sql.SQL("gid integer PRIMARY KEY")]
+    colonnes += [sql.SQL("{} {}").format(sql.Identifier(c), sql.SQL(t)) for c, t in types.items()]
+    colonnes.append(sql.SQL(f"geom geometry({type_geom}, {srid})"))
+    noms = sql.SQL(", ").join(map(sql.Identifier, ["gid", *types, "geom"]))
+    modele = "(" + ", ".join(["%s"] * (len(types) + 1)) + f", ST_GeomFromWKB(%s, {srid}))"
+
+    conn = psycopg2.connect(**connexion)
+    try:
+        conn.set_client_encoding("UTF8")
+        with conn, conn.cursor() as cur:        # une seule transaction : tout ou rien
+            cur.execute("CREATE EXTENSION IF NOT EXISTS postgis")
+            cur.execute(sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(sql.Identifier(SCHEMA)))
+            cur.execute(sql.SQL("DROP VIEW IF EXISTS {}").format(vue))
+            cur.execute(sql.SQL("DROP TABLE IF EXISTS {}").format(table))
+            cur.execute(sql.SQL("CREATE TABLE {} ({})").format(table, sql.SQL(", ").join(colonnes)))
+            execute_values(cur, sql.SQL("INSERT INTO {} ({}) VALUES %s").format(table, noms).as_string(cur),
+                           lignes, template=modele)
+            cur.execute(sql.SQL("CREATE INDEX ON {} USING gist (geom)").format(table))
+            cur.execute(sql.SQL("CREATE VIEW {} AS SELECT * FROM {} WHERE anomalies IS NOT NULL")
+                        .format(vue, table))
+            cur.execute(sql.SQL("""CREATE TABLE IF NOT EXISTS {} (
+                                       id serial PRIMARY KEY,
+                                       date_controle timestamp NOT NULL DEFAULT now(),
+                                       fichier text, livraison text, controle text, nombre integer)""")
+                        .format(suivi))
+            execute_values(cur, sql.SQL("INSERT INTO {} (fichier, livraison, controle, nombre) VALUES %s")
+                           .format(suivi).as_string(cur),
+                           [(fichier, mois_export, controle, nombre) for controle, nombre in rapport])
+    finally:
+        conn.close()
 
 
 # --- Traitement complet ----------------------------------------------------
-def preparer_vannes(entree: Path, conduites_shp: Path, perimetre_shp: Path | None, sortie: Path,
+def preparer_vannes(entree: Path, conduites_shp: Path, perimetre_shp: Path | None, connexion: dict,
                     mois_export: str, tolerance: float = TOLERANCE_M) -&gt; gpd.GeoDataFrame:
     for fichier in (entree, conduites_shp):
         if not fichier.exists():
             raise FileNotFoundError(f"Fichier introuvable : {fichier}")
-    if entree.resolve() == sortie.resolve():
-        raise ValueError("Le fichier de sortie doit être différent du fichier d'entrée.")
 
     # 1. Lecture et contrôle du système de coordonnées
     vannes = gpd.read_file(entree, encoding=ENCODAGE_ENTREE) if ENCODAGE_ENTREE else gpd.read_file(entree)
@@ -709,14 +791,14 @@ def preparer_vannes(entree: Path, conduites_shp: Path, perimetre_shp: Path | Non
     # 4. Mois de la livraison
     vannes["EXP_SAUR"] = mois_export
 
-    # 5. Date de pose au format JJ/MM/AAAA
+    # 5. Date de pose en vraie date
     if CHAMP_DATE in vannes.columns:
         brut = vannes[CHAMP_DATE]
         dates = pd.to_datetime(brut, format=FORMAT_DATE_ENTREE, errors="coerce")
         invalides = dates.isna() &amp; ~est_vide(brut)
         if invalides.any():
             print(f"  Attention : {invalides.sum()} date(s) de pose illisible(s), laissée(s) vide(s)")
-        vannes[CHAMP_DATE] = dates.dt.strftime(FORMAT_DATE_SORTIE)
+        vannes[CHAMP_DATE] = dates.dt.date
         print(f"  {dates.isna().sum()} vanne(s) sans date de pose")
     else:
         print(f"  Attention : champ {CHAMP_DATE} absent, dates non converties")
@@ -740,26 +822,12 @@ def preparer_vannes(entree: Path, conduites_shp: Path, perimetre_shp: Path | Non
     a_corriger = vannes[vannes["ANOMALIES"] != ""]
     print(f"  {len(vannes) - len(a_corriger)} vanne(s) sans anomalie, {len(a_corriger)} à corriger")
 
-    # Contrôle des noms de champs (10 caractères au plus dans un shapefile), puis enregistrement
-    trop_longs = [c for c in vannes.columns if c != geom and len(c) &gt; 10]
-    if trop_longs:
-        raise ValueError(f"Noms de champs trop longs pour un shapefile : {', '.join(trop_longs)}")
-    sortie.parent.mkdir(parents=True, exist_ok=True)
-    vannes.to_file(sortie, driver="ESRI Shapefile", encoding="utf-8")
-    print(f"{len(vannes)} vannes enregistrées dans {sortie} ({CRS_CIBLE})")
-
-    # Vannes à corriger, dans un fichier à part (la liste d'un traitement précédent est effacée)
-    fichier_corrections = sortie.with_name(sortie.stem + "_a_corriger.shp")
-    for ancien in sortie.parent.glob(fichier_corrections.stem + ".*"):
-        ancien.unlink()
-    if not a_corriger.empty:
-        a_corriger.to_file(fichier_corrections, driver="ESRI Shapefile", encoding="utf-8")
-        print(f"  Vannes à corriger enregistrées dans {fichier_corrections}")
-
-    # Rapport de contrôle
-    rapport = sortie.with_name(sortie.stem + "_rapport.csv")
-    ecrire_rapport(vannes, rapport, entree, mois_export, tolerance)
-    print(f"  Rapport de contrôle enregistré dans {rapport}")
+    # Enregistrement dans la base de données
+    rapport = construire_rapport(vannes, tolerance)
+    enregistrer_base(vannes, rapport, entree.name, mois_export, connexion)
+    print(f"{len(vannes)} vannes enregistrées dans la base {connexion['dbname']}, table {SCHEMA}.{TABLE_VANNES}")
+    print(f"  Vannes à corriger : vue {SCHEMA}.{VUE_A_CORRIGER}")
+    print(f"  Rapport de contrôle : table {SCHEMA}.{TABLE_RAPPORT}")
     return vannes
 
 
@@ -768,12 +836,16 @@ if __name__ == "__main__":
     parser.add_argument("--entree", type=Path, default=ENTREE, help="shapefile des vannes")
     parser.add_argument("--conduites", type=Path, default=CONDUITES, help="shapefile des conduites AEP")
     parser.add_argument("--perimetre", type=Path, default=PERIMETRE, help="shapefile du territoire")
-    parser.add_argument("--sortie", type=Path, default=SORTIE, help="shapefile à créer")
+    parser.add_argument("--hote", default=HOTE, help="serveur PostgreSQL")
+    parser.add_argument("--port", type=int, default=PORT, help="port du serveur")
+    parser.add_argument("--base", default=BASE, help="base de données PostGIS")
+    parser.add_argument("--utilisateur", default=UTILISATEUR, help="rôle PostgreSQL")
     parser.add_argument("--mois", default=mois_courant(), help="valeur du champ EXP_SAUR, ex. « Mai 2023 »")
     parser.add_argument("--tolerance", type=float, default=TOLERANCE_M,
                         help="distance maximale vanne - conduite, en mètres")
     args = parser.parse_args()
-    preparer_vannes(args.entree, args.conduites, args.perimetre, args.sortie, args.mois, args.tolerance)</code></pre>
+    connexion = {"host": args.hote, "port": args.port, "dbname": args.base, "user": args.utilisateur}
+    preparer_vannes(args.entree, args.conduites, args.perimetre, connexion, args.mois, args.tolerance)</code></pre>
           </details>
           <a href="scripts/preparation_vannes_aep.py" download>Télécharger le script</a>
         </div>
