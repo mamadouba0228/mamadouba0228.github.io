@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamadou BA – Géomaticien | Portfolio</title>
-<meta name="description" content="Portfolio de Mamadou BA, géomaticien : cartographie, applications WebSIG, bases de données PostGIS et automatisation.">
+<meta name="description" content="Portfolio de Mamadou BA, géomaticien : cartographie, applications webSIG, bases de données PostGIS et automatisation.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230E6E6B'/><path d='M14 70 C30 50 50 78 86 40' fill='none' stroke='white' stroke-width='7'/><path d='M14 46 C34 28 54 52 86 18' fill='none' stroke='%23D6ECEA' stroke-width='5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,6 +182,9 @@
   .parcours .quand { color: var(--discret); font-size: .95rem; }
   .parcours h3 { font-size: 1.15rem; margin: 2px 0 4px; }
   .parcours p { margin: 0; max-width: 65ch; }
+  .parcours ul { margin: 6px 0 0; padding-left: 18px; max-width: 75ch; }
+  .parcours ul li { padding: 0 0 4px; }
+  .parcours ul li::before { content: none; }
   .sous-partie { font-size: 1.3rem; margin: 8px 0 22px; color: var(--accent); }
   .parcours + .sous-partie { margin-top: 26px; }
 
@@ -227,7 +230,7 @@
     <div>
     <p class="role">Géomaticien – SIG, réseaux et données géographiques</p>
     <h1>Mamadou BA</h1>
-    <p class="resume">Je conçois des bases de données géographiques fiables, des cartes qui aident à décider et des outils qui simplifient le travail des équipes. Cinq ans d'expérience chez Enedis, Suez Eau et en collectivités territoriales.</p>
+    <p class="resume">Je conçois des bases de données géographiques fiables, des cartes qui aident à décider et des outils qui simplifient le travail des équipes. Cinq ans d'expérience chez Enedis, Sen Eau (Suez Eau) et en collectivités territoriales.</p>
     <div class="actions">
       <a class="bouton plein" href="#projets">Voir mes projets</a>
     </div>
@@ -266,11 +269,11 @@
       <h2>Applications</h2>
       <p class="intro">Trois applications cartographiques que j'ai conçues et développées. Vous pouvez les tester directement.</p>
       <article class="phare empile">
-        <div class="visuel" data-titre="WebSIG de Labé">
-          <img src="images/applications/websig-labe/accueil.jpg" alt="Page d'accueil du WebSIG de la commune urbaine de Labé" loading="lazy" onerror="repli(this)">
+        <div class="visuel" data-titre="webSIG de Labé">
+          <img src="images/applications/websig-labe/accueil.jpg" alt="Page d'accueil du webSIG de la commune urbaine de Labé" loading="lazy" onerror="repli(this)">
         </div>
         <div class="texte">
-          <h3>WebSIG de la commune urbaine de Labé</h3>
+          <h3>webSIG de la commune urbaine de Labé</h3>
           <p>Système d'information géographique complet pour la mairie de Labé, en Guinée : une carte publique ouverte à tous (28 quartiers, plus de 44 000 bâtiments, 931 km de voies), un espace où les agents saisissent leurs données sur le terrain, même hors connexion, et une administration qui gère les comptes et valide les saisies avant publication. Il couvre les services de la commune : adressage métrique avec certificat d'adresse, foncier, déchets, environnement, réseaux, marchés et gares routières.</p>
           <p><strong>La sécurité des données au cœur du projet.</strong> Une commune détient des informations sensibles : propriétaires des parcelles, litiges fonciers, coordonnées des habitants. Le public ne voit donc que des données vérifiées et sans caractère personnel, en lecture seule. Chaque agent n'accède qu'aux services qui le concernent, les données personnelles sont réservées au service compétent et chaque consultation est enregistrée. Il n'y a pas d'inscription libre, les mots de passe ne sont jamais stockés en clair et la base de données n'est jamais exposée sur Internet.</p>
           <ul class="outils">
@@ -895,7 +898,7 @@ FOR EACH ROW EXECUTE FUNCTION trigger_mise_a_jour_date();</code></pre>
         <div><h3>SIG et cartographie</h3><p>QGIS, ArcGIS Pro, ArcGIS Online, Adobe Illustrator</p></div>
         <div><h3>Bases de données</h3><p>PostgreSQL/PostGIS, Oracle, SQL, structuration et modélisation</p></div>
         <div><h3>Automatisation</h3><p>FME, Python, modeleurs graphiques de QGIS et d'ArcGIS Pro</p></div>
-        <div><h3>WebSIG</h3><p>Écosystème Esri, Business GEO, Arcopole Pro, OpenLayers</p></div>
+        <div><h3>webSIG</h3><p>Écosystème Esri, GEO (Business Geografic), Arcopole Pro, OpenLayers</p></div>
         <div><h3>Référentiels et réseaux</h3><p>PCRS, Base Adresse Locale, cadastre, eau, assainissement, éclairage public</p></div>
         <div><h3>Terrain et DAO</h3><p>GNSS, QField, ArcGIS Field Maps, AutoCAD, Covadis</p></div>
       </div>
@@ -910,24 +913,43 @@ FOR EACH ROW EXECUTE FUNCTION trigger_mise_a_jour_date();</code></pre>
       <h3 class="sous-partie">Expériences</h3>
       <ol class="parcours" reversed>
         <li>
-          <span class="quand">2024 – 2026</span>
-          <h3>Chargé de projets SIG (alternance), Enedis Bretagne</h3>
-          <p>Mise à jour du PCRS, chaînes de traitement FME et Python, applications WebSIG et atlas d'aide à la décision.</p>
+          <span class="quand">Octobre 2024 – octobre 2026</span>
+          <h3>Chargé de projets géomatiques (alternance), Enedis, Direction régionale de Bretagne</h3>
+          <ul>
+            <li>Développement d'applications webSIG et réalisation de chaînes de traitement automatisées (FME, Python)</li>
+            <li>Production d'analyses spatiales pour la mise à jour du référentiel PCRS dans les Côtes-d'Armor</li>
+            <li>Production d'atlas cartographiques d'aide à la décision sur les risques naturels</li>
+            <li>Accompagnement des services métiers : requêtes, extractions et croisements de données</li>
+          </ul>
         </li>
         <li>
-          <span class="quand">2023 – 2024</span>
-          <h3>Technicien SIG (alternance), Communauté d'agglomération du Grand Dole</h3>
-          <p>Administration des bases PostgreSQL/PostGIS, intégration des données de réseaux, application de gestion des arbres et des espaces verts.</p>
+          <span class="quand">Septembre 2023 – septembre 2024</span>
+          <h3>Technicien géomatique (alternance), Communauté d'agglomération du Grand Dole</h3>
+          <ul>
+            <li>Paramétrage de l'application webSIG de la collectivité (intra@GEO) : tests, droits d'accès, intégration de données</li>
+            <li>Mise à jour et contrôle des données d'éclairage public et de voirie (PostgreSQL/PostGIS)</li>
+            <li>Rédaction de cahiers des charges pour des projets SIG</li>
+            <li>Conduite d'un projet de création d'une application de gestion des arbres et des espaces verts</li>
+          </ul>
         </li>
         <li>
-          <span class="quand">2022 – 2023</span>
-          <h3>Technicien SIG (alternance), Communauté de communes du Pays Bigouden Sud</h3>
-          <p>Contrôle qualité des données de réseaux, administration du WebSIG et formation des utilisateurs.</p>
+          <span class="quand">Septembre 2022 – août 2023</span>
+          <h3>Technicien géomatique (alternance), Communauté de communes du Pays Bigouden Sud</h3>
+          <ul>
+            <li>Administration et paramétrage de la plateforme webSIG GEO (Business Geografic) : comptes, droits, couches</li>
+            <li>Mise à jour et intégration des données des réseaux d'eau, d'assainissement et d'éclairage public</li>
+            <li>Conversion et intégration de données entre formats DAO et SIG (DWG, DXF, Shapefile, GeoPackage)</li>
+            <li>Formation des agents et rédaction des guides d'utilisation des outils SIG</li>
+          </ul>
         </li>
         <li>
-          <span class="quand">2019 – 2021</span>
-          <h3>Technicien SIG, Suez Eau, Dakar</h3>
-          <p>Intégration des plans de récolement du réseau d'eau potable et relevés sur le terrain.</p>
+          <span class="quand">Septembre 2019 – mars 2021</span>
+          <h3>Technicien système d'information géographique, Sen Eau (Suez Eau), Dakar</h3>
+          <ul>
+            <li>Relevés GPS et acquisition de données sur le terrain, puis intégration dans la base de données</li>
+            <li>Contrôle et intégration des plans de récolement du réseau d'eau potable</li>
+            <li>Contrôle de la qualité et de la cohérence topologique des données</li>
+          </ul>
         </li>
       </ol>
       <h3 class="sous-partie">Formations</h3>
