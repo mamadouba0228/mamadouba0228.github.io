@@ -1,0 +1,13 @@
+# données sources et fichiers reconstruits par les scripts : non versionnés
+*.gpkg
+*.tif
+*.aux.xml
+*.bin
+*.zip
+*.qgs~
+osm_*.json
+mnt/
+relief/
+media/relief/
+apercu.png
+__pycache__/

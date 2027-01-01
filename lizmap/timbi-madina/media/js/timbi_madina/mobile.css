@@ -1,0 +1,30 @@
+/* Affichage sur téléphone (commun à la carte publique et à l'espace agents) */
+@media (max-width: 767px) {
+  /* titre sur une ligne, au-dessus de la recherche */
+  #header #title { overflow: hidden; }
+  #header #title h1 {
+    font-size: 15px; line-height: 22px; margin: 6px 8px 0 0; padding: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 108px);
+  }
+  #header #title h2 { display: none; }
+
+  /* les panneaux d'outils laissent toujours la moitié de la carte visible */
+  #mini-dock .tab-content, #mini-dock-content { max-height: 42vh; overflow-y: auto; }
+
+  /* champs en 16 px : l'iPhone ne zoome plus à la saisie ; boutons assez grands pour le doigt */
+  input[type=text], input[type=number], input[type=search], input[type=date], select, textarea { font-size: 16px; }
+  #mini-dock .btn { min-height: 38px; }
+
+  /* tableaux de données : toute la largeur, moitié basse de l'écran, avec défilement */
+  #bottom-dock { left: 0 !important; right: 0 !important; width: 100% !important;
+                 top: 45% !important; bottom: 0 !important; height: 55% !important;
+                 background: #fff; opacity: 1 !important; z-index: 1100; }
+  #bottom-dock .tab-content { height: calc(100% - 44px); overflow: auto; }
+}
+
+/* le petit texte à côté du titre (nom du dépôt) est retiré */
+#header #title h2 { display: none; }
+@media (max-width: 767px) {
+  /* titre long : deux lignes sur téléphone */
+  #header #title h1 { white-space: normal; font-size: 13px; line-height: 17px; }
+}

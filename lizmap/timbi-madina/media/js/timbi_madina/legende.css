@@ -1,0 +1,5 @@
+/* Légende du relief : Lizmap ne montre que les trois bandes de l'image ; on affiche à la place une échelle
+   des altitudes (mêmes teintes que dans relief.py). Image à part, car Lizmap retire les guillemets du CSS. */
+li[data-testid=Relief] ul.symbols > li { display: none !important; }
+li[data-testid=Relief] ul.symbols { height: 236px; background: url(legende_relief.svg) 20px 2px no-repeat; }
+li[data-testid=Relief] .expandable:not(.expanded) ~ ul.symbols { display: none; }

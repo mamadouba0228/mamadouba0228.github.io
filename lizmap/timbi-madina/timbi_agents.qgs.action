@@ -1,0 +1,99 @@
+[
+  {
+    "name": "batiments_500m",
+    "title": "Bâtiments à moins de 500 m",
+    "icon": "icon-screenshot",
+    "scope": "feature",
+    "layers": [
+      "_quipements_c2ada0d5_73eb_49f4_93a0_243ef13e71ca",
+      "Points_d_eau_7f6776ec_35c0_486a_97b3_fae69c77c97d"
+    ],
+    "options": {},
+    "style": {
+      "circle-radius": 7,
+      "circle-fill-color": "#d9480f",
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 2,
+      "fill-color": "#d9480f73",
+      "stroke-color": "#d9480f",
+      "stroke-width": 2
+    },
+    "callbacks": [
+      {
+        "method": "zoom"
+      }
+    ]
+  },
+  {
+    "name": "equipements_district",
+    "title": "Équipements du district",
+    "icon": "icon-screenshot",
+    "scope": "feature",
+    "layers": [
+      "Districts_768e8837_ec70_4195_959b_b0d5fde54142"
+    ],
+    "options": {},
+    "style": {
+      "circle-radius": 7,
+      "circle-fill-color": "#2b8a3e",
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 2,
+      "fill-color": "#2b8a3e73",
+      "stroke-color": "#2b8a3e",
+      "stroke-width": 2
+    },
+    "callbacks": [
+      {
+        "method": "zoom"
+      }
+    ]
+  },
+  {
+    "name": "batiments_loin_eau",
+    "title": "Bâtiments loin d’un point d’eau",
+    "icon": "icon-screenshot",
+    "scope": "feature",
+    "layers": [
+      "Districts_768e8837_ec70_4195_959b_b0d5fde54142"
+    ],
+    "options": {},
+    "style": {
+      "circle-radius": 7,
+      "circle-fill-color": "#0b7285",
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 2,
+      "fill-color": "#0b728573",
+      "stroke-color": "#0b7285",
+      "stroke-width": 2
+    },
+    "callbacks": [
+      {
+        "method": "zoom"
+      }
+    ]
+  },
+  {
+    "name": "batiments_loin_ecole",
+    "title": "Bâtiments loin d’une école",
+    "icon": "icon-screenshot",
+    "scope": "feature",
+    "layers": [
+      "Districts_768e8837_ec70_4195_959b_b0d5fde54142"
+    ],
+    "options": {},
+    "style": {
+      "circle-radius": 7,
+      "circle-fill-color": "#5f3dc4",
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 2,
+      "fill-color": "#5f3dc473",
+      "stroke-color": "#5f3dc4",
+      "stroke-width": 2
+    },
+    "callbacks": [
+      {
+        "method": "zoom"
+      }
+    ]
+  }
+]
